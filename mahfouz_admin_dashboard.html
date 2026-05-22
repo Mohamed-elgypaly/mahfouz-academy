@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link class="page-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+  <title>Admin Portal - Mahfouz Academy</title>
+  
+  <!-- CDNs: Tabler Icons & Google Fonts -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/shared.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <style>
+    .rotate-anim {
+      display: inline-block;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .db-badge-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--em-pale);
+      color: var(--em-mid);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--em-mid);
+      width: fit-content;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 class="sr-only">Mahfouz Academy Admin Dashboard</h1>
+
+  <div class="shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <a href="mahfouz_academy_landing.html" class="sb-logo">
+        <div class="sb-logo-icon">☽</div>
+        <div class="sb-logo-text">Mahfouz</div>
+      </a>
+      <div class="sb-user">
+        <div class="sb-avatar" id="portalUserAvatar">AD</div>
+        <div>
+          <div class="sb-uname" id="portalUserName">Academy Director</div>
+          <div class="sb-role" id="portalUserRole">Admin</div>
+        </div>
+      </div>
+      
+      <!-- ADMIN NAVIGATION -->
+      <nav class="sb-nav" id="nav-admin-portal">
+        <div class="sb-section-label">Admin Control</div>
+        <div class="sb-item active" onclick="switchPortalTab('admin-dashboard', this)">
+          <i class="ti ti-chart-line" aria-hidden="true"></i>
+          <span>Overview Analytics</span>
+        </div>
+        <div class="sb-item" onclick="switchPortalTab('admin-users', this)">
+          <i class="ti ti-users-group" aria-hidden="true"></i>
+          <span>Users Moderation</span>
+        </div>
+        <div class="sb-item" onclick="switchPortalTab('admin-reviews', this)">
+          <i class="ti ti-message-2-code" aria-hidden="true"></i>
+          <span>Reviews Management</span>
+        </div>
+        <div class="sb-item" onclick="switchPortalTab('admin-database', this)">
+          <i class="ti ti-database" aria-hidden="true"></i>
+          <span style="font-weight:700; color:var(--em);">Database Control</span>
+        </div>
+        <div class="sb-item" onclick="switchPortalTab('settings', this)">
+          <i class="ti ti-settings" aria-hidden="true"></i>
+          <span>Settings</span>
+        </div>
+      </nav>
+      
+      <div class="sb-bottom">
+        <a href="mahfouz_academy_landing.html" class="sb-item">
+          <i class="ti ti-logout" aria-hidden="true"></i>
+          <span>Sign out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN SECTION -->
+    <div class="main">
+      <div class="topbar">
+        <div class="topbar-title" id="pageTitle">Admin control Dashboard</div>
+        <div class="topbar-right">
+          <!-- Multi-Language Translator Dropdown -->
+          <select id="globalLanguageSelect" class="lang-select" style="margin-right:12px; background:var(--surface); border:1.5px solid var(--border); color:var(--text); padding:5px 8px; border-radius:6px; font-size:12.5px; font-weight:600; cursor:pointer;">
+            <option value="en">English (EN)</option>
+            <option value="ar">العربية (AR)</option>
+          </select>
+
+          <div class="topbar-search"><i class="ti ti-search" aria-hidden="true"></i> Search portal…</div>
+          <div class="topbar-icon-btn" aria-label="Notifications">
+            <i class="ti ti-bell" aria-hidden="true"></i>
+            <div class="notif-dot"></div>
+          </div>
+          <div class="topbar-icon-btn" aria-label="Settings">
+            <i class="ti ti-settings" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN SCROLLABLE CONTENT BODY -->
+      <div class="content">
+
+        <!-- ==================== ADMIN PORTAL VIEWS ==================== -->
+        <div class="portal-role-container active" id="role-admin-container">
+          
+          <!-- ADMIN DASHBOARD OVERVIEW -->
+          <div class="dashboard-panel-view active" id="tab-admin-dashboard">
+            <div class="welcome-banner">
+              <svg class="wb-geo" viewBox="0 0 800 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <pattern id="geoA" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+                    <polygon points="30,2 36,18 54,14 44,28 58,36 40,37 38,56 30,44 22,56 20,37 2,36 16,28 6,14 24,18" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.8"/>
+                  </pattern>
+                </defs>
+                <rect width="800" height="120" fill="url(#geoA)"/>
+                <circle cx="700" cy="20" r="100" fill="rgba(217,119,6,0.08)"/>
+              </svg>
+              <div class="wb-text">
+                <div class="wb-greeting">Administrator Dashboard</div>
+                <div class="wb-name">Assalamu alaykum, Academy Director</div>
+                <div class="wb-sub">Platform analytics, financials, and scholar listings under control.</div>
+              </div>
+            </div>
+
+            <div class="stats-row" style="margin-top:24px; margin-bottom:24px;">
+              <div class="stat-card">
+                <div class="stat-icon green"><i class="ti ti-currency-dollar" aria-hidden="true"></i></div>
+                <div class="stat-num">$14,240</div>
+                <div class="stat-label">Platform Gross Revenue</div>
+                <div class="stat-trend"><i class="ti ti-trending-up" aria-hidden="true"></i> +18% this month</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon gold"><i class="ti ti-users-group" aria-hidden="true"></i></div>
+                <div class="stat-num">12,000</div>
+                <div class="stat-label">Active Students</div>
+                <div class="stat-trend"><i class="ti ti-trending-up" aria-hidden="true"></i> +340 this week</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon purple"><i class="ti ti-briefcase" aria-hidden="true"></i></div>
+                <div class="stat-num">340</div>
+                <div class="stat-label">Certified Scholars</div>
+                <div class="stat-trend"><i class="ti ti-check" aria-hidden="true"></i> 100% vetted</div>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="panel">
+                <div class="panel-head"><span class="panel-title">Revenue Growth Chart</span></div>
+                <div class="panel-body" style="text-align:center;">
+                  <!-- Premium SVG Mock Chart -->
+                  <svg viewBox="0 0 500 200" style="width:100%; height:160px;">
+                    <defs>
+                      <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="var(--em)" stop-opacity="0.3"></stop>
+                        <stop offset="100%" stop-color="var(--em)" stop-opacity="0.0"></stop>
+                      </linearGradient>
+                    </defs>
+                    <path d="M0,180 Q80,120 160,110 T320,60 T480,20 L480,200 L0,200 Z" fill="url(#chartGrad)"></path>
+                    <path d="M0,180 Q80,120 160,110 T320,60 T480,20" fill="none" stroke="var(--em)" stroke-width="4"></path>
+                    <circle cx="160" cy="110" r="6" fill="var(--gold)" stroke="#fff" stroke-width="2"></circle>
+                    <circle cx="320" cy="60" r="6" fill="var(--gold)" stroke="#fff" stroke-width="2"></circle>
+                    <circle cx="480" cy="20" r="6" fill="var(--gold)" stroke="#fff" stroke-width="2"></circle>
+                  </svg>
+                  <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted); margin-top:8px;">
+                    <span>Mar 2026</span><span>Apr 2026</span><span>May 2026 (Live)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head"><span class="panel-title">Recent scholar Applications</span></div>
+                <div class="panel-body" style="padding:0 20px;">
+                  <div class="class-item">
+                    <div class="class-info">
+                      <div class="class-name">Sheikh Dr. Khalid Masood</div>
+                      <div class="class-teacher">Specialty: Hadith & Fiqh</div>
+                    </div>
+                    <button class="join-btn" onclick="alert('Scholar Approved!')">Approve</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ADMIN USER MODERATION LIST -->
+          <div class="dashboard-panel-view" id="tab-admin-users">
+            <div class="panel">
+              <div class="panel-head"><span class="panel-title">Marketplace Scholar Accounts</span></div>
+              <div class="panel-body">
+                <table style="width:100%; border-collapse:collapse; text-align:left; font-size:13.5px;">
+                  <thead>
+                    <tr style="border-bottom:2px solid var(--border); padding-bottom:8px;">
+                      <th style="padding:10px 0;">Scholar Name</th>
+                      <th>Specialty</th>
+                      <th>Earnings</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr style="border-bottom:1px solid var(--border-light);">
+                      <td style="padding:14px 0; font-weight:600;">Sheikh Ahmad Siddiqui</td>
+                      <td>Tajweed</td>
+                      <td>$2,240</td>
+                      <td><span style="color:#059669; background:#d1fae5; padding:3px 8px; border-radius:4px; font-weight:700; font-size:11px;">VERIFIED</span></td>
+                      <td><button class="join-btn" style="background:#ef4444;" onclick="this.textContent=this.textContent=='Suspend'?'Suspended':'Suspend'">Suspend</button></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-light);">
+                      <td style="padding:14px 0; font-weight:600;">Ustadha Fatima Malik</td>
+                      <td>Children's Tafseer</td>
+                      <td>$1,360</td>
+                      <td><span style="color:#059669; background:#d1fae5; padding:3px 8px; border-radius:4px; font-weight:700; font-size:11px;">VERIFIED</span></td>
+                      <td><button class="join-btn" style="background:#ef4444;" onclick="this.textContent=this.textContent=='Suspend'?'Suspended':'Suspend'">Suspend</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ADMIN REVIEWS FEED MODERATION -->
+          <div class="dashboard-panel-view" id="tab-admin-reviews">
+            <div class="panel">
+              <div class="panel-head"><span class="panel-title">Scholastic review Moderation Feed</span></div>
+              <div class="panel-body">
+                <div class="class-item" id="moderationReviewItem">
+                  <div class="class-info">
+                    <div style="font-weight:700; font-size:14px;">"Sheikh Ahmad is incredibly patient and clear..."</div>
+                    <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Author: Omar M. · Teacher: Ahmad Siddiqui</div>
+                  </div>
+                  <div style="display:flex; gap:8px;">
+                    <button class="join-btn" onclick="document.getElementById('moderationReviewItem').style.opacity='0.4'; alert('Review Approved for market public!')">Approve</button>
+                    <button class="join-btn" style="background:#ef4444;" onclick="document.getElementById('moderationReviewItem').style.display='none'">Remove</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ADMIN LIVE DATABASE EXPLORER PANEL -->
+          <div class="dashboard-panel-view" id="tab-admin-database">
+            <div class="panel">
+              <div class="panel-head">
+                <span class="panel-title"><i class="ti ti-database" style="color:var(--em)" aria-hidden="true"></i> Database Control Center</span>
+              </div>
+              <div class="panel-body">
+                
+                <div style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:24px;">
+                  <h3 style="font-family:'Playfair Display', serif; font-size:18px; font-weight:700; color:var(--em); margin-bottom:8px;">
+                    Database Seeder & Synchronizer
+                  </h3>
+                  <p style="font-size:13.5px; color:var(--text-muted); line-height:1.6; margin-bottom:16px;">
+                    Populate your Quran Academy database with verified schemas, initial classes, Surah checklists, certified scholars, and live message templates. Works seamlessly with both LocalStorage Sandbox and live Firebase Firestore.
+                  </p>
+                  
+                  <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:18px;">
+                    <div class="db-badge-indicator" id="adminDbStateBadge">
+                      <span class="status-dot" style="width:8px; height:8px; border-radius:50%; background:#d97706; display:inline-block;"></span>
+                      Checking Connection...
+                    </div>
+                    <div id="adminSeedStatusText" style="font-size:13px; font-weight:600; color:var(--text-mid);">
+                      Click below to seed default values.
+                    </div>
+                  </div>
+
+                  <button class="btn-auth-submit" id="btnAdminSeedDb" style="width:auto; padding:12px 28px; background:var(--emerald); border-radius:8px; font-weight:700;" onclick="triggerAdminDbSeeder()">
+                    <i class="ti ti-refresh" style="margin-right:6px;" aria-hidden="true"></i> Seed / Re-Sync Database
+                  </button>
+                </div>
+
+                <div class="panel-head" style="padding-left:0; padding-right:0;">
+                  <span class="panel-title"><i class="ti ti-table" style="color:var(--gold)" aria-hidden="true"></i> Live Database Schema Inspector</span>
+                </div>
+
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-top:16px;">
+                  
+                  <!-- COLLECTION CARD 1 -->
+                  <div style="border:1.5px solid var(--border); border-radius:12px; padding:16px; background:var(--surface);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                      <span style="font-weight:700; font-size:14px; font-family:monospace; color:var(--em);">scholars / teachers</span>
+                      <span class="sb-badge" id="countTeachersBadge" style="background:var(--em-pale); color:var(--em-mid); font-size:11px;">0</span>
+                    </div>
+                    <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px; line-height:1.4;">
+                      Certified scholars, rates, bios, verified status, and learning hours.
+                    </p>
+                    <button class="join-btn" style="width:100%; font-size:12.5px; padding:6px 12px;" onclick="inspectCollection('teachers')">Inspect Records</button>
+                  </div>
+
+                  <!-- COLLECTION CARD 2 -->
+                  <div style="border:1.5px solid var(--border); border-radius:12px; padding:16px; background:var(--surface);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                      <span style="font-weight:700; font-size:14px; font-family:monospace; color:var(--em);">classes</span>
+                      <span class="sb-badge" id="countClassesBadge" style="background:var(--em-pale); color:var(--em-mid); font-size:11px;">0</span>
+                    </div>
+                    <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px; line-height:1.4;">
+                      Scheduled slots, student-teacher matches, class titles, and status.
+                    </p>
+                    <button class="join-btn" style="width:100%; font-size:12.5px; padding:6px 12px;" onclick="inspectCollection('classes')">Inspect Records</button>
+                  </div>
+
+                  <!-- COLLECTION CARD 3 -->
+                  <div style="border:1.5px solid var(--border); border-radius:12px; padding:16px; background:var(--surface);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                      <span style="font-weight:700; font-size:14px; font-family:monospace; color:var(--em);">surahs</span>
+                      <span class="sb-badge" id="countSurahsBadge" style="background:var(--em-pale); color:var(--em-mid); font-size:11px;">0</span>
+                    </div>
+                    <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px; line-height:1.4;">
+                      Juz Amma checklists, verses, surah types (Makkiyah/Madaniyah).
+                    </p>
+                    <button class="join-btn" style="width:100%; font-size:12.5px; padding:6px 12px;" onclick="inspectCollection('surahs')">Inspect Records</button>
+                  </div>
+
+                </div>
+
+                <!-- DYNAMIC RECORDS VIEWER -->
+                <div id="dbInspectorContainer" style="display:none; margin-top:24px; border:1px solid var(--border); border-radius:12px; background:var(--bg); padding:20px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid var(--border-light); padding-bottom:10px;">
+                    <h4 style="font-size:14px; font-weight:700; font-family:monospace;" id="dbInspectorTitle">Collection: teachers</h4>
+                    <span style="font-size:12px; color:var(--text-muted); cursor:pointer; font-weight:600;" onclick="closeDbInspector()">Close Panel</span>
+                  </div>
+                  <div style="overflow-x:auto;">
+                    <table style="width:100%; border-collapse:collapse; font-size:12.5px; text-align:left;" id="dbInspectorTable">
+                      <!-- Rendered Dynamically -->
+                    </table>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- ==================== GENERAL TAB VIEWS ==================== -->
+        
+        <!-- MESSAGES INBOX TAB VIEW (SHARED STUDENT/TEACHER) -->
+        <div class="dashboard-panel-view" id="tab-general-messages">
+          <div class="chat-system-grid">
+            
+            <div class="chat-threads-sidebar">
+              <div class="chat-side-title" data-i18n="chat_threads_header">Discussion Channels</div>
+              <div class="threads-scroller" id="chatThreadsContainer">
+                <!-- Dynamically Loaded threads -->
+              </div>
+            </div>
+
+            <div class="chat-message-window" id="activeChatWindowContainer">
+              <div class="chat-window-header">
+                <div style="display:flex; gap:12px; align-items:center;">
+                  <div class="chat-header-avatar" id="chatWindowHeaderAvatar" style="background:#064e3b; color:#fff;">AS</div>
+                  <div>
+                    <div class="chat-header-name" id="chatWindowHeaderName">Sheikh Ahmad Siddiqui</div>
+                    <div class="chat-header-status" id="chatWindowHeaderStatus">Active Tajweed Mentor</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chat-window-messages" id="chatWindowMessageScroller">
+                <!-- Loaded dynamically -->
+              </div>
+
+              <form class="chat-window-input-bar" id="chatWindowMessageInputField" onsubmit="event.preventDefault(); window.mahfouzApp.messages.sendMessageSubmit();">
+                <input type="text" class="chat-input" id="chatMessageInputFieldText" placeholder="Write message to participant..." required autocomplete="off" />
+                <button type="submit" class="join-btn" style="padding:10px 18px;" data-i18n="chat_send_btn">Send</button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SETTINGS TAB VIEW -->
+        <div class="dashboard-panel-view" id="tab-general-settings">
+          <div class="panel" style="max-width:550px;">
+            <div class="panel-head"><span class="panel-title" data-i18n="settings_title">Profile Settings & Theme preference</span></div>
+            <div class="panel-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-light); padding-bottom:16px; margin-bottom:20px;">
+                <div>
+                  <div style="font-weight:600; font-size:14.5px;">Global Dark Mode</div>
+                  <div style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">Switch variables to high-contrast nocturnal luxury theme</div>
+                </div>
+                <button class="join-btn" id="darkModeToggleBtn" style="background:var(--gold);" onclick="toggleGlobalDarkMode()">
+                  <i class="ti ti-moon" style="vertical-align:-1px; margin-right:4px;" aria-hidden="true"></i> Enable Dark Mode
+                </button>
+              </div>
+
+              <form onsubmit="event.preventDefault(); alert('Profile information saved successfully!')">
+                <div style="margin-bottom:16px;">
+                  <label style="display:block; font-size:12.5px; font-weight:600; margin-bottom:6px; color:var(--text-mid);" data-i18n="settings_full_name">Full Name</label>
+                  <input type="text" id="settingsFullNameField" value="Academy Director" style="width:100%; padding:10px; border-radius:8px; border:1.5px solid var(--border); outline:none; background:var(--bg); color:var(--text);" />
+                </div>
+                <div style="margin-bottom:20px;">
+                  <label style="display:block; font-size:12.5px; font-weight:600; margin-bottom:6px; color:var(--text-mid);">TimeZone</label>
+                  <select style="width:100%; padding:10px; border-radius:8px; border:1.5px solid var(--border); outline:none; background:var(--bg); color:var(--text); cursor:pointer;">
+                    <option>GMT+3 (Riyadh / Cairo Time)</option>
+                    <option>GMT-5 (EST New York Time)</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn-auth-submit" style="width:auto; padding:10px 24px;" data-i18n="settings_save_btn">Save Settings</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== PORTAL JAVASCRIPT SYSTEM ==================== -->
+  <!-- Firebase Compat Client CDNs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+  <!-- Classic Corporate Namespace Architecture Scripts -->
+  <script type="module" src="src/config/firebase.js"></script>
+  <script type="module" src="src/config/i18n.js"></script>
+  <script type="module" src="src/services/auth.js"></script>
+  <script type="module" src="src/services/db.js"></script>
+  <script type="module" src="src/utils/helpers.js"></script>
+  <script type="module" src="src/components/Sidebar.js"></script>
+  <script type="module" src="src/components/Header.js"></script>
+  <script type="module" src="src/components/Calendar.js"></script>
+  <script type="module" src="src/components/Messages.js"></script>
+  <script type="module" src="src/components/Classroom.js"></script>
+  <script type="module" src="src/components/NotificationPanel.js"></script>
+  <script type="module" src="src/services/rbac.js"></script>
+  <script type="module" src="src/app.js"></script>
+
+  <!-- Special Admin Database Controls & Explorer Script -->
+  <script>
+    async function triggerAdminDbSeeder() {
+      const btn = document.getElementById('btnAdminSeedDb');
+      const statusText = document.getElementById('adminSeedStatusText');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="ti ti-loader rotate-anim" style="margin-right:8px;"></i> Seeding database...';
+      statusText.innerHTML = 'Synchronizing Collections (Users, Scholars, Classes, Surahs)...';
+      try {
+        if (window.dbService && typeof window.dbService.seedDatabase === 'function') {
+          await window.dbService.seedDatabase();
+        }
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="ti ti-refresh" style="margin-right:8px;"></i> Seed / Re-Sync Database';
+          statusText.innerHTML = '<span style="color:#059669; font-weight:700;"><i class="ti ti-circle-check"></i> Database seeded and synchronized successfully!</span>';
+          updateCounts();
+        }, 1500);
+      } catch(e) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="ti ti-refresh" style="margin-right:8px;"></i> Seed / Re-Sync Database';
+        statusText.innerHTML = '<span style="color:#ef4444; font-weight:700;"><i class="ti ti-circle-x"></i> Seeding error: ' + e.message + '</span>';
+      }
+    }
+
+    function updateCounts() {
+      // Teachers
+      const teachers = JSON.parse(localStorage.getItem('mahfouz_teachers') || '[]');
+      document.getElementById('countTeachersBadge').textContent = teachers.length;
+      
+      // Classes
+      const classes = JSON.parse(localStorage.getItem('mahfouz_scheduled_classes') || '[]');
+      document.getElementById('countClassesBadge').textContent = classes.length;
+      
+      // Surahs
+      const surahs = JSON.parse(localStorage.getItem('mahfouz_surahs') || '[]');
+      document.getElementById('countSurahsBadge').textContent = surahs.length;
+    }
+
+    function inspectCollection(col) {
+      const container = document.getElementById('dbInspectorContainer');
+      const title = document.getElementById('dbInspectorTitle');
+      const table = document.getElementById('dbInspectorTable');
+      
+      container.style.display = 'block';
+      title.textContent = `Collection: ${col}`;
+      
+      let data = [];
+      let headers = [];
+      
+      if (col === 'teachers') {
+        data = JSON.parse(localStorage.getItem('mahfouz_teachers') || '[]');
+        headers = ['ID', 'Name', 'Specialty', 'Rate', 'Rating', 'Languages'];
+      } else if (col === 'classes') {
+        data = JSON.parse(localStorage.getItem('mahfouz_scheduled_classes') || '[]');
+        headers = ['ID', 'Topic / Title', 'Scholar Name', 'Scheduled Hour', 'Status'];
+      } else if (col === 'surahs') {
+        data = JSON.parse(localStorage.getItem('mahfouz_surahs') || '[]');
+        headers = ['ID', 'Surah Name', 'Verses Count', 'Revelation Type', 'Memorized'];
+      }
+      
+      if (data.length === 0) {
+        table.innerHTML = `<tr><td style="padding:20px; text-align:center; color:var(--text-muted);">No records found. Click Seed/Sync to populate.</td></tr>`;
+        return;
+      }
+      
+      let html = `<thead><tr style="border-bottom:2px solid var(--border); padding-bottom:8px;">`;
+      headers.forEach(h => {
+        html += `<th style="padding:10px 8px; font-weight:700;">${h}</th>`;
+      });
+      html += `</tr></thead><tbody>`;
+      
+      data.forEach(item => {
+        html += `<tr style="border-bottom:1px solid var(--border-light); font-family:monospace;">`;
+        if (col === 'teachers') {
+          html += `<td style="padding:12px 8px; font-weight:700;">${item.id}</td>`;
+          html += `<td>${item.name}</td>`;
+          html += `<td>${item.spec}</td>`;
+          html += `<td>${item.rate}</td>`;
+          html += `<td>★ ${item.rating}</td>`;
+          html += `<td>${(item.languages || []).join(', ')}</td>`;
+        } else if (col === 'classes') {
+          html += `<td style="padding:12px 8px; font-weight:700;">${item.id}</td>`;
+          html += `<td>${item.title}</td>`;
+          html += `<td>${item.teacherName}</td>`;
+          html += `<td>${item.time} ${item.ampm}</td>`;
+          html += `<td><span class="class-status status-soon" style="font-size:10.5px; padding:2px 6px;">${item.status}</span></td>`;
+        } else if (col === 'surahs') {
+          html += `<td style="padding:12px 8px; font-weight:700;">${item.id}</td>`;
+          html += `<td>${item.name}</td>`;
+          html += `<td>${item.verses}</td>`;
+          html += `<td>${item.type}</td>`;
+          html += `<td><span style="color:${item.memorized ? '#059669' : '#b45309'}; font-weight:700;">${item.memorized ? 'MEMORIZED' : 'STUDYING'}</span></td>`;
+        }
+        html += `</tr>`;
+      });
+      html += `</tbody>`;
+      table.innerHTML = html;
+    }
+
+    function closeDbInspector() {
+      document.getElementById('dbInspectorContainer').style.display = 'none';
+    }
+
+    // Initialize counts and badge status on load
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        updateCounts();
+        
+        // Update connection status badge
+        const badge = document.getElementById('adminDbStateBadge');
+        if (badge) {
+          const isLive = !!window.firebaseActive;
+          if (isLive) {
+            badge.style.background = '#d1fae5';
+            badge.style.color = '#065f46';
+            badge.style.borderColor = '#34d399';
+            badge.innerHTML = '<span class="status-dot" style="width:8px; height:8px; border-radius:50%; background:#10b981; display:inline-block;"></span> Connected to Firebase Firestore';
+          } else {
+            badge.style.background = '#fef3c7';
+            badge.style.color = '#92400e';
+            badge.style.borderColor = '#fbbf24';
+            badge.innerHTML = '<span class="status-dot" style="width:8px; height:8px; border-radius:50%; background:#d97706; display:inline-block;"></span> Sandbox LocalStorage Sync';
+          }
+        }
+      }, 500);
+    });
+  </script>
+</body>
+</html>

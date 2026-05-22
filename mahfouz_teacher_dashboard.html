@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+  <title>Teacher Portal - Mahfouz Academy</title>
+  
+  <!-- CDNs: Tabler Icons & Google Fonts -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/shared.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+
+<body>
+
+  <h1 class="sr-only">Mahfouz Academy Teacher Dashboard</h1>
+
+  <div class="shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <a href="mahfouz_academy_landing.html" class="sb-logo">
+        <div class="sb-logo-icon">☽</div>
+        <div class="sb-logo-text">Mahfouz</div>
+      </a>
+      <div class="sb-user">
+        <div class="sb-avatar" id="portalUserAvatar">AS</div>
+        <div>
+          <div class="sb-uname" id="portalUserName">Sheikh Ahmad Siddiqui</div>
+          <div class="sb-role" id="portalUserRole">Teacher</div>
+        </div>
+      </div>
+      
+      <!-- TEACHER NAVIGATION -->
+      <nav class="sb-nav" id="nav-teacher-portal">
+        <div class="sb-section-label">Teacher Main</div>
+        <div class="sb-item active" onclick="switchPortalTab('teacher-dashboard', this)">
+          <i class="ti ti-layout-dashboard" aria-hidden="true"></i>
+          <span>Dashboard</span>
+        </div>
+        <div class="sb-item" onclick="switchPortalTab('teacher-schedule', this)">
+          <i class="ti ti-calendar-event" aria-hidden="true"></i>
+          <span>Availability Slots</span>
+        </div>
+        <div class="sb-item" onclick="switchPortalTab('messages', this)">
+          <i class="ti ti-message" aria-hidden="true"></i>
+          <span>Student Messages</span>
+        </div>
+        <div class="sb-item" onclick="switchPortalTab('settings', this)">
+          <i class="ti ti-settings" aria-hidden="true"></i>
+          <span>Settings</span>
+        </div>
+      </nav>
+      
+      <div class="sb-bottom">
+        <a href="mahfouz_academy_landing.html" class="sb-item">
+          <i class="ti ti-logout" aria-hidden="true"></i>
+          <span>Sign out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN SECTION -->
+    <div class="main">
+      <div class="topbar">
+        <div class="topbar-title" id="pageTitle">Teacher dashboard Control</div>
+        <div class="topbar-right">
+          <!-- Multi-Language Translator Dropdown -->
+          <select id="globalLanguageSelect" class="lang-select" style="margin-right:12px; background:var(--surface); border:1.5px solid var(--border); color:var(--text); padding:5px 8px; border-radius:6px; font-size:12.5px; font-weight:600; cursor:pointer;">
+            <option value="en">English (EN)</option>
+            <option value="ar">العربية (AR)</option>
+          </select>
+
+          <div class="topbar-search"><i class="ti ti-search" aria-hidden="true"></i> Search portal…</div>
+          <div class="topbar-icon-btn" aria-label="Notifications">
+            <i class="ti ti-bell" aria-hidden="true"></i>
+            <div class="notif-dot"></div>
+          </div>
+          <div class="topbar-icon-btn" aria-label="Settings">
+            <i class="ti ti-settings" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN SCROLLABLE CONTENT BODY -->
+      <div class="content">
+
+        <!-- ==================== TEACHER PORTAL VIEWS ==================== -->
+        <div class="portal-role-container active" id="role-teacher-container">
+          
+          <!-- TEACHER DASHBOARD -->
+          <div class="dashboard-panel-view active" id="tab-teacher-dashboard">
+            <div class="welcome-banner">
+              <svg class="wb-geo" viewBox="0 0 800 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <pattern id="geoT" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+                    <polygon points="30,2 36,18 54,14 44,28 58,36 40,37 38,56 30,44 22,56 20,37 2,36 16,28 6,14 24,18" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.8"/>
+                  </pattern>
+                </defs>
+                <rect width="800" height="120" fill="url(#geoT)"/>
+                <circle cx="700" cy="20" r="100" fill="rgba(217,119,6,0.08)"/>
+              </svg>
+              <div class="wb-text">
+                <div class="wb-greeting">Teacher Dashboard</div>
+                <div class="wb-name">Assalamu alaykum, Sheikh Ahmad</div>
+                <div class="wb-sub">You have memorization classes scheduled today. Masha'Allah!</div>
+              </div>
+              <button class="wb-action" onclick="switchPortalTab('teacher-schedule', null)">Add Time Slot</button>
+            </div>
+
+            <div class="stats-row" style="margin-top:24px; margin-bottom:24px;">
+              <div class="stat-card">
+                <div class="stat-icon green"><i class="ti ti-users" aria-hidden="true"></i></div>
+                <div class="stat-num">12</div>
+                <div class="stat-label">Active Students</div>
+                <div class="stat-trend"><i class="ti ti-trending-up" aria-hidden="true"></i> +2 new weekly</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon gold"><i class="ti ti-hourglass" aria-hidden="true"></i></div>
+                <div class="stat-num">112h</div>
+                <div class="stat-label">Teaching Hours</div>
+                <div class="stat-trend"><i class="ti ti-trending-up" aria-hidden="true"></i> +12h this month</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon blue"><i class="ti ti-star" aria-hidden="true"></i></div>
+                <div class="stat-num">4.98</div>
+                <div class="stat-label">Teacher Rating</div>
+                <div class="stat-trend"><i class="ti ti-heart" aria-hidden="true"></i> Top Scholar Badge</div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><span class="panel-title">Today's Teaching Classes</span></div>
+              <div class="panel-body">
+                <div class="class-item">
+                  <div class="class-time-block">
+                    <div class="class-time">10:00</div><div class="class-ampm">AM</div>
+                  </div>
+                  <div class="class-avatar" style="background:var(--em-mid);">YR</div>
+                  <div class="class-info">
+                    <div class="class-name">Yasmine Al-Rashid – Tajweed</div>
+                    <div class="class-teacher">Student Level: Advanced Intermediate</div>
+                  </div>
+                  <span class="class-status status-soon">In 2 hrs</span>
+                  <button class="join-btn" onclick="joinLiveClassroom('AS', 'Sheikh Ahmad Siddiqui', 'Tajweed & Hifz specialist')">Start Class</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TEACHER SCHEDULE MANAGER -->
+          <div class="dashboard-panel-view" id="tab-teacher-schedule">
+            <div class="panel" style="max-width:600px;">
+              <div class="panel-head"><span class="panel-title">Availability slots Calendar</span></div>
+              <div class="panel-body">
+                <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Click slots below to toggle your active student booking availability live on the marketplace.</p>
+                <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px;">
+                  <button class="join-btn" style="background:#d1fae5; color:#065f46; border: 1.5px solid var(--em);" onclick="this.style.background=this.style.background==''?'#d1fae5':''; this.style.color=this.style.color==''?'#065f46':''">Mon 9:00 AM</button>
+                  <button class="join-btn" style="background:#d1fae5; color:#065f46; border: 1.5px solid var(--em);" onclick="this.style.background=this.style.background==''?'#d1fae5':''; this.style.color=this.style.color==''?'#065f46':''">Wed 2:00 PM</button>
+                  <button class="join-btn" style="background:#d1fae5; color:#065f46; border: 1.5px solid var(--em);" onclick="this.style.background=this.style.background==''?'#d1fae5':''; this.style.color=this.style.color==''?'#065f46':''">Fri 10:00 AM</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- ==================== GENERAL TAB VIEWS ==================== -->
+        
+        <!-- MESSAGES INBOX TAB VIEW (SHARED STUDENT/TEACHER) -->
+        <div class="dashboard-panel-view" id="tab-general-messages">
+          <div class="chat-system-grid">
+            
+            <div class="chat-threads-sidebar">
+              <div class="chat-side-title" data-i18n="chat_threads_header">Discussion Students</div>
+              <div class="threads-scroller" id="chatThreadsContainer">
+                <!-- Dynamically Loaded threads -->
+              </div>
+            </div>
+
+            <div class="chat-message-window" id="activeChatWindowContainer">
+              <div class="chat-window-header">
+                <div style="display:flex; gap:12px; align-items:center;">
+                  <div class="chat-header-avatar" id="chatWindowHeaderAvatar" style="background:#b45309; color:#fff;">YA</div>
+                  <div>
+                    <div class="chat-header-name" id="chatWindowHeaderName">Yasmine Al-Rashid</div>
+                    <div class="chat-header-status" id="chatWindowHeaderStatus">Advanced Intermediate Student</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chat-window-messages" id="chatWindowMessageScroller">
+                <!-- Loaded dynamically -->
+              </div>
+
+              <form class="chat-window-input-bar" id="chatWindowMessageInputField" onsubmit="event.preventDefault(); window.mahfouzApp.messages.sendMessageSubmit();">
+                <input type="text" class="chat-input" id="chatMessageInputFieldText" placeholder="Write message to student..." required autocomplete="off" />
+                <button type="submit" class="join-btn" style="padding:10px 18px;" data-i18n="chat_send_btn">Send</button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SETTINGS TAB VIEW -->
+        <div class="dashboard-panel-view" id="tab-general-settings">
+          <div class="panel" style="max-width:550px;">
+            <div class="panel-head"><span class="panel-title" data-i18n="settings_title">Profile Settings & Theme preference</span></div>
+            <div class="panel-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-light); padding-bottom:16px; margin-bottom:20px;">
+                <div>
+                  <div style="font-weight:600; font-size:14.5px;">Global Dark Mode</div>
+                  <div style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">Switch variables to high-contrast nocturnal luxury theme</div>
+                </div>
+                <button class="join-btn" id="darkModeToggleBtn" style="background:var(--gold);" onclick="toggleGlobalDarkMode()">
+                  <i class="ti ti-moon" style="vertical-align:-1px; margin-right:4px;" aria-hidden="true"></i> Enable Dark Mode
+                </button>
+              </div>
+
+              <form onsubmit="event.preventDefault(); alert('Profile information saved successfully!')">
+                <div style="margin-bottom:16px;">
+                  <label style="display:block; font-size:12.5px; font-weight:600; margin-bottom:6px; color:var(--text-mid);" data-i18n="settings_full_name">Full Name</label>
+                  <input type="text" id="settingsFullNameField" value="Sheikh Ahmad Siddiqui" style="width:100%; padding:10px; border-radius:8px; border:1.5px solid var(--border); outline:none; background:var(--bg); color:var(--text);" />
+                </div>
+                <div style="margin-bottom:20px;">
+                  <label style="display:block; font-size:12.5px; font-weight:600; margin-bottom:6px; color:var(--text-mid);">TimeZone</label>
+                  <select style="width:100%; padding:10px; border-radius:8px; border:1.5px solid var(--border); outline:none; background:var(--bg); color:var(--text); cursor:pointer;">
+                    <option>GMT+3 (Riyadh / Cairo Time)</option>
+                    <option>GMT-5 (EST New York Time)</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn-auth-submit" style="width:auto; padding:10px 24px;" data-i18n="settings_save_btn">Save Settings</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== FULLSCREEN LIVE CLASSROOM OVERLAY ==================== -->
+  <div class="classroom-overlay" id="liveClassroom">
+    
+    <div class="classroom-main">
+      <div class="classroom-header">
+        <div class="classroom-title">
+          <i class="ti ti-brand-livekit" style="color:var(--gold)" aria-hidden="true"></i>
+          <span id="classroomHeadline">Tajweed Class – Makharij Al-Huruf</span>
+        </div>
+        <div class="classroom-rec-badge">
+          <div style="width:8px; height:8px; background:#fff; border-radius:50%"></div> REC 00:44
+        </div>
+      </div>
+
+      <div class="classroom-feeds">
+        
+        <!-- MOCK WEBCAM STREAM 1: TEACHER -->
+        <div class="webcam-container active-speaker" id="classroomTeacherContainer">
+          <div class="webcam-sim-video">
+            <div class="webcam-sim-graphics"></div>
+          </div>
+          <div class="webcam-avatar" id="classroomTeacherAvatar">AS</div>
+          <div class="webcam-label">
+            <i class="ti ti-microphone" aria-hidden="true"></i> <span id="classroomTeacherLabel">Sheikh Ahmad Siddiqui (Scholar)</span>
+          </div>
+        </div>
+
+        <!-- MOCK WEBCAM STREAM 2: STUDENT -->
+        <div class="webcam-container" id="classroomStudentContainer">
+          <div class="webcam-sim-video" style="background: radial-gradient(circle, #854d0e 0%, #170f03 100%)">
+            <div class="webcam-sim-graphics" style="animation-duration:12s;"></div>
+          </div>
+          <div class="webcam-avatar" style="background:rgba(217,119,6,0.3); color:#fcd34d">YA</div>
+          <div class="webcam-label">
+            <i class="ti ti-microphone" id="classroomStudentMicIcon" aria-hidden="true"></i> Yasmine Al-Rashid (Student)
+          </div>
+        </div>
+
+        <!-- DIGITAL DRAWING WHITEBOARD CANVAS -->
+        <div class="whiteboard-container" id="classroomWhiteboard">
+          <div class="wb-head">
+            <div class="wb-tools">
+              <span style="font-size:12px; font-weight:700; color:var(--text-muted); margin-right:4px;">WHITEBOARD BOARD:</span>
+              <div class="wb-tool-color active" style="background:#064e3b" onclick="selectWhiteboardColor(this, '#064e3b')"></div>
+              <div class="wb-tool-color" style="background:#d97706" onclick="selectWhiteboardColor(this, '#d97706')"></div>
+              <div class="wb-tool-color" style="background:#ef4444" onclick="selectWhiteboardColor(this, '#ef4444')"></div>
+              <div class="wb-tool-color" style="background:#1c1917" onclick="selectWhiteboardColor(this, '#1c1917')"></div>
+              <button class="wb-btn-close" style="margin-left:12px;" onclick="clearWhiteboard()">Clear Canvas</button>
+            </div>
+            <button class="wb-btn-close" onclick="toggleWhiteboardPanel(false)">Minimize</button>
+          </div>
+          <div class="wb-canvas-frame">
+            <canvas class="wb-canvas" id="canvasBoard"></canvas>
+          </div>
+        </div>
+
+        <!-- QURAN VERSES SLIDES PANEL -->
+        <div class="quran-container" id="classroomQuranSheets">
+          <div class="wb-head">
+            <span style="font-weight:700;">Quran recitation Board</span>
+            <button class="wb-btn-close" onclick="toggleQuranSheetsPanel(false)">Minimize</button>
+          </div>
+          <div class="quran-text-sheet">
+            <div class="quran-ar-verse highlight">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div class="quran-ar-verse">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</div>
+            <div class="quran-ar-verse">الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div class="quran-ar-verse">مَالِكِ يَوْمِ الدِّينِ</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="classroom-controls">
+        <button class="ctrl-circle-btn" id="classBtnMic" onclick="toggleMic()" aria-label="Mute/Unmute Mic"><i class="ti ti-microphone" aria-hidden="true"></i></button>
+        <button class="ctrl-circle-btn" id="classBtnVideo" onclick="toggleCam()" aria-label="Toggle Camera"><i class="ti ti-video" aria-hidden="true"></i></button>
+        <button class="ctrl-circle-btn" id="classBtnScreen" onclick="toggleScreenShare()" aria-label="Screen Share"><i class="ti ti-device-laptop" aria-hidden="true"></i></button>
+        <button class="ctrl-circle-btn" id="classBtnWhiteboard" onclick="toggleWhiteboardPanel(true)" aria-label="Whiteboard"><i class="ti ti-edit" aria-hidden="true"></i></button>
+        <button class="ctrl-circle-btn" id="classBtnQuran" onclick="toggleQuranSheetsPanel(true)" aria-label="Quran"><i class="ti ti-book-open" aria-hidden="true"></i></button>
+        <button class="classroom-leave-btn" onclick="leaveLiveClassroom()">Leave Classroom</button>
+      </div>
+    </div>
+
+    <!-- CLASSROOM SIDEBAR CHAT -->
+    <div class="classroom-sidebar">
+      <div class="class-side-title"><i class="ti ti-message-dots" style="color:var(--gold)" aria-hidden="true"></i> In-call live chat</div>
+      <div class="class-side-chat" id="classroomChatContainer">
+        <div class="class-bubble">
+          <div class="class-sender-name">Sheikh Ahmad Siddiqui</div>
+          Assalamu alaykum, Yasmine. Please open the drawing board whiteboard so we can review the articulation points for the letters today.
+        </div>
+      </div>
+      <form class="class-side-input-bar" onsubmit="sendClassroomMessage(event)">
+        <input type="text" class="class-chat-input" id="classroomChatInputField" placeholder="Message call participants..." required autocomplete="off" />
+        <button type="submit" class="join-btn" style="padding: 8px 12px;"><i class="ti ti-send" aria-hidden="true"></i></button>
+      </form>
+    </div>
+
+  </div>
+
+
+  <!-- ==================== PORTAL JAVASCRIPT SYSTEM ==================== -->
+  <!-- Firebase Compat Client CDNs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+  <!-- Classic Corporate Namespace Architecture Scripts -->
+  <script type="module" src="src/config/firebase.js"></script>
+  <script type="module" src="src/config/i18n.js"></script>
+  <script type="module" src="src/services/auth.js"></script>
+  <script type="module" src="src/services/db.js"></script>
+  <script type="module" src="src/utils/helpers.js"></script>
+  <script type="module" src="src/components/Sidebar.js"></script>
+  <script type="module" src="src/components/Header.js"></script>
+  <script type="module" src="src/components/Calendar.js"></script>
+  <script type="module" src="src/components/Messages.js"></script>
+  <script type="module" src="src/components/Classroom.js"></script>
+  <script type="module" src="src/components/NotificationPanel.js"></script>
+  <script type="module" src="src/services/rbac.js"></script>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

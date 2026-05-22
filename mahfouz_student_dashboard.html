@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+  <title>Student Portal - Mahfouz Academy</title>
+  
+  <!-- CDNs: Tabler Icons & Google Fonts -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/shared.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+
+<body>
+
+  <h1 class="sr-only">Mahfouz Academy Student Dashboard</h1>
+
+  <div class="shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <a href="mahfouz_academy_landing.html" class="sb-logo">
+        <div class="sb-logo-icon">☽</div>
+        <div class="sb-logo-text">Mahfouz</div>
+      </a>
+      <div class="sb-user">
+        <div class="sb-avatar" id="portalUserAvatar">YA</div>
+        <div>
+          <div class="sb-uname" id="portalUserName">Yasmine Al-Rashid</div>
+          <div class="sb-role" id="portalUserRole">Student</div>
+        </div>
+      </div>
+      
+      <!-- STUDENT NAVIGATION -->
+      <nav class="sb-nav" id="nav-student-portal">
+        <div class="sb-section-label" data-i18n="side_main_label">Main</div>
+        <div class="sb-item active" onclick="switchPortalTab('dashboard', this)">
+          <i class="ti ti-layout-dashboard" aria-hidden="true"></i>
+          <span data-i18n="side_dash">Dashboard</span>
+        </div>
+        <div class="sb-item" onclick="switchPortalTab('classes', this)">
+          <i class="ti ti-calendar" aria-hidden="true"></i>
+          <span data-i18n="side_classes">My classes</span>
+          <span class="sb-badge" id="studentUpcomingClassesCount">3</span>
+        </div>
+        <div class="sb-item" onclick="switchPortalTab('teachers', this)">
+          <i class="ti ti-users" aria-hidden="true"></i>
+          <span data-i18n="side_browse">Browse teachers</span>
+        </div>
+        <div class="sb-item" onclick="switchPortalTab('messages', this)">
+          <i class="ti ti-message" aria-hidden="true"></i>
+          <span data-i18n="side_messages">Messages</span>
+          <span class="sb-badge" id="sidebarMsgUnreadCount">2</span>
+        </div>
+        <div class="sb-section-label" data-i18n="side_learning_label">Learning</div>
+        <div class="sb-item" onclick="switchPortalTab('progress', this)">
+          <i class="ti ti-chart-bar" aria-hidden="true"></i>
+          <span data-i18n="side_progress">Progress</span>
+        </div>
+        <div class="sb-item" onclick="switchPortalTab('materials', this)">
+          <i class="ti ti-file-text" aria-hidden="true"></i>
+          <span data-i18n="side_materials">Materials</span>
+        </div>
+        <div class="sb-section-label" data-i18n="side_account_label">Account</div>
+        <div class="sb-item" onclick="switchPortalTab('billing', this)">
+          <i class="ti ti-credit-card" aria-hidden="true"></i>
+          <span data-i18n="side_billing">Billing</span>
+        </div>
+        <div class="sb-item" onclick="switchPortalTab('settings', this)">
+          <i class="ti ti-settings" aria-hidden="true"></i>
+          <span data-i18n="side_settings">Settings</span>
+        </div>
+      </nav>
+      
+      <div class="sb-bottom">
+        <a href="mahfouz_academy_landing.html" class="sb-item">
+          <i class="ti ti-logout" aria-hidden="true"></i>
+          <span>Sign out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN SECTION -->
+    <div class="main">
+      <div class="topbar">
+        <div class="topbar-title" id="pageTitle">My dashboard</div>
+        <div class="topbar-right">
+          <!-- Multi-Language Translator Dropdown -->
+          <select id="globalLanguageSelect" class="lang-select" style="margin-right:12px; background:var(--surface); border:1.5px solid var(--border); color:var(--text); padding:5px 8px; border-radius:6px; font-size:12.5px; font-weight:600; cursor:pointer;">
+            <option value="en">English (EN)</option>
+            <option value="ar">العربية (AR)</option>
+          </select>
+
+          <div class="topbar-search"><i class="ti ti-search" aria-hidden="true"></i> Search portal…</div>
+          <div class="topbar-icon-btn" aria-label="Notifications">
+            <i class="ti ti-bell" aria-hidden="true"></i>
+            <div class="notif-dot"></div>
+          </div>
+          <div class="topbar-icon-btn" aria-label="Settings">
+            <i class="ti ti-settings" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN SCROLLABLE CONTENT BODY -->
+      <div class="content">
+
+        <!-- ==================== STUDENT PORTAL VIEWS ==================== -->
+        <div class="portal-role-container active" id="role-student-container">
+          
+          <!-- STUDENT DASHBOARD TAB -->
+          <div class="dashboard-panel-view active" id="tab-student-dashboard">
+            <div class="welcome-banner">
+              <svg class="wb-geo" viewBox="0 0 800 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <pattern id="geo2" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+                    <polygon points="30,2 36,18 54,14 44,28 58,36 40,37 38,56 30,44 22,56 20,37 2,36 16,28 6,14 24,18" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.8"/>
+                  </pattern>
+                </defs>
+                <rect width="800" height="120" fill="url(#geo2)"/>
+                <circle cx="700" cy="20" r="100" fill="rgba(217,119,6,0.08)"/>
+              </svg>
+              <div class="wb-text">
+                <div class="wb-greeting" id="dashboardLiveDate">Sunday, 22 May 2026</div>
+                <div class="wb-name"><span data-i18n="dash_welcome_greeting">Assalamu alaykum,</span> Yasmine</div>
+                <div class="wb-sub" data-i18n="dash_welcome_sub">You have dynamic lessons today. Keep up the great progress!</div>
+              </div>
+              <button class="wb-action" onclick="switchPortalTab('teachers', null)" data-i18n="book_slot_btn">Book a new class</button>
+            </div>
+
+            <div class="stats-row" style="margin-top: 24px; margin-bottom: 24px;">
+              <div class="stat-card">
+                <div class="stat-icon green"><i class="ti ti-book" aria-hidden="true"></i></div>
+                <div class="stat-num" id="statsCompletedCountValue">48</div>
+                <div class="stat-label" data-i18n="dash_completed_classes">Classes completed</div>
+                <div class="stat-trend" id="statsCompletedTrend"><i class="ti ti-trending-up" aria-hidden="true"></i> <span data-i18n="dash_completed_month">+4 this month</span></div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon gold"><i class="ti ti-clock" aria-hidden="true"></i></div>
+                <div class="stat-num" id="statsHoursCountValue">36</div>
+                <div class="stat-label" data-i18n="dash_learning_hours">Learning hours</div>
+                <div class="stat-trend" id="statsHoursTrend"><i class="ti ti-trending-up" aria-hidden="true"></i> <span data-i18n="dash_hours_week">+3h this week</span></div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon blue"><i class="ti ti-calendar-event" aria-hidden="true"></i></div>
+                <div class="stat-num" id="statsUpcomingCount">3</div>
+                <div class="stat-label" data-i18n="dash_upcoming_classes">Upcoming classes</div>
+                <div class="stat-trend" style="color:var(--text-muted)"><i class="ti ti-point" aria-hidden="true"></i> <span data-i18n="dash_cal_today">Today</span></div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon purple"><i class="ti ti-star" aria-hidden="true"></i></div>
+                <div class="stat-num" id="statsMemorizedCountValue">5</div>
+                <div class="stat-label" data-i18n="dash_hifz_streak">Memorized Surahs</div>
+                <div class="stat-trend" id="statsStreakTrend"><i class="ti ti-flame" aria-hidden="true"></i> <span data-i18n="dash_streak_personal">Personal best!</span></div>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div style="display:flex;flex-direction:column;gap:18px">
+                <!-- UPCOMING CLASSES PANEL -->
+                <div class="panel">
+                  <div class="panel-head">
+                    <span class="panel-title"><i class="ti ti-calendar" style="color:var(--em)" aria-hidden="true"></i><span data-i18n="dash_upcoming_sec_title">Upcoming classes</span></span>
+                    <span class="panel-action" onclick="switchPortalTab('classes', null)" data-i18n="dash_view_all">View all</span>
+                  </div>
+                  <div class="panel-body" id="upcomingClassesListContainer">
+                    <!-- Loaded dynamically -->
+                  </div>
+                </div>
+
+                <!-- PROGRESS METER PANEL -->
+                <div class="panel">
+                  <div class="panel-head">
+                    <span class="panel-title"><i class="ti ti-chart-bar" style="color:var(--em)" aria-hidden="true"></i><span data-i18n="side_progress">Progress</span></span>
+                    <span class="panel-action" onclick="switchPortalTab('progress', null)" data-i18n="dash_view_all">View all</span>
+                  </div>
+                  <div class="panel-body">
+                    <div class="progress-item">
+                      <div class="prog-header"><span class="prog-name">Tajweed Rules</span><span class="prog-pct" id="barTajweedVal">72%</span></div>
+                      <div class="prog-bar"><div class="prog-fill" id="barTajweedFill" style="width:72%"></div></div>
+                      <div class="prog-meta">18 of 25 lessons complete</div>
+                    </div>
+                    <div class="progress-item">
+                      <div class="prog-header"><span class="prog-name">Hifz (Juz Amma memorization)</span><span class="prog-pct" id="barHifzVal">55%</span></div>
+                      <div class="prog-bar"><div class="prog-fill mid" id="barHifzFill" style="width:55%"></div></div>
+                      <div class="prog-meta" id="barHifzMeta">22 of 40 surahs memorized</div>
+                    </div>
+                    <div class="progress-item">
+                      <div class="prog-header"><span class="prog-name">Tafseer & Quranic Sciences</span><span class="prog-pct" id="barTafseerVal">30%</span></div>
+                      <div class="prog-bar"><div class="prog-fill gold" id="barTafseerFill" style="width:30%"></div></div>
+                      <div class="prog-meta">6 of 20 sessions complete</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:18px">
+                <!-- MINI CALENDAR PANEL -->
+                <div class="panel">
+                  <div class="panel-head">
+                    <span class="panel-title" data-i18n="dash_calendar_title">May 2026</span>
+                    <div class="cal-nav">
+                      <button aria-label="Previous month"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
+                      <button aria-label="Next month"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
+                    </div>
+                  </div>
+                  <div class="panel-body">
+                    <div class="calendar-mini">
+                      <div class="cal-grid">
+                        <div class="cal-dow" data-i18n="day_su">Su</div><div class="cal-dow" data-i18n="day_mo">Mo</div><div class="cal-dow" data-i18n="day_tu">Tu</div><div class="cal-dow" data-i18n="day_we">We</div><div class="cal-dow" data-i18n="day_th">Th</div><div class="cal-dow" data-i18n="day_fr">Fr</div><div class="cal-dow" data-i18n="day_sa">Sa</div>
+                        <div class="cal-day other-month">27</div><div class="cal-day other-month">28</div><div class="cal-day other-month">29</div><div class="cal-day other-month">30</div><div class="cal-day">1</div><div class="cal-day">2</div><div class="cal-day">3</div>
+                        <div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day has-class">6</div><div class="cal-day">7</div><div class="cal-day has-class">8</div><div class="cal-day">9</div><div class="cal-day">10</div>
+                        <div class="cal-day today">11</div><div class="cal-day">12</div><div class="cal-day has-class">13</div><div class="cal-day">14</div><div class="cal-day has-class">15</div><div class="cal-day">16</div><div class="cal-day">17</div>
+                        <div class="cal-day">18</div><div class="cal-day has-class">19</div><div class="cal-day">20</div><div class="cal-day">21</div><div class="cal-day has-class">22</div><div class="cal-day">23</div><div class="cal-day">24</div>
+                        <div class="cal-day">25</div><div class="cal-day">26</div><div class="cal-day has-class">27</div><div class="cal-day">28</div><div class="cal-day">29</div><div class="cal-day">30</div><div class="cal-day">31</div>
+                      </div>
+                      <div style="display:flex;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border-light)">
+                        <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-muted)"><div style="width:10px;height:10px;border-radius:3px;background:var(--em)"></div><span data-i18n="dash_cal_today">Today</span></div>
+                        <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-muted)"><div style="width:10px;height:10px;border-radius:3px;background:#fcd34d"></div><span data-i18n="dash_cal_scheduled">Scheduled</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- MESSAGES MINI PANEL -->
+                <div class="panel">
+                  <div class="panel-head">
+                    <span class="panel-title"><i class="ti ti-message" style="color:var(--em)" aria-hidden="true"></i><span data-i18n="dash_direct_messages_title">Messages</span></span>
+                    <span class="panel-action" onclick="switchPortalTab('messages', null)" data-i18n="dash_view_all">View all</span>
+                  </div>
+                  <div class="panel-body" style="padding-top:12px;">
+                    <div class="msg-list" id="miniMessagesContainer">
+                      <!-- Dynamically Loaded threads -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STUDENT CLASSES LIST TAB -->
+          <div class="dashboard-panel-view" id="tab-student-classes">
+            <div class="panel">
+              <div class="panel-head">
+                <span class="panel-title">My Scheduled Quran Classes</span>
+              </div>
+              <div class="panel-body" id="fullClassesListContainer">
+                <!-- Loaded Dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- STUDENT BROWSE TEACHERS TAB -->
+          <div class="dashboard-panel-view" id="tab-student-teachers">
+            <div class="panel">
+              <div class="panel-head">
+                <span class="panel-title">Certified Islamic Scholars</span>
+              </div>
+              <div class="panel-body">
+                <div class="portal-teachers-grid" id="portalTeachersGrid">
+                  <!-- Loaded dynamically based on landing page options -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STUDENT PROGRESS TAB -->
+          <div class="dashboard-panel-view" id="tab-student-progress">
+            <div class="surah-list-card">
+              <h2 style="font-family:'Playfair Display', serif; font-size:22px; color:var(--em);" data-i18n="progress_hifz_goal">Juz Amma Memorization Checklist</h2>
+              <p style="font-size:13.5px; color:var(--text-muted); margin-top:4px;" data-i18n="progress_hifz_sub">Toggle memorized surahs below to dynamically update your streak, completed list, and learning analytics.</p>
+              
+              <div class="surah-grid" id="progressSurahChecklistContainer">
+                <!-- Checkbox checklists loaded by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- STUDENT MATERIALS TAB -->
+          <div class="dashboard-panel-view" id="tab-student-materials">
+            <div class="panel">
+              <div class="panel-head"><span class="panel-title" data-i18n="materials_title">Learning Materials & Workbooks</span></div>
+              <div class="panel-body">
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:16px;">
+                  <div style="border: 1px solid var(--border); border-radius:12px; padding:20px; background:var(--bg)">
+                    <i class="ti ti-file-type-pdf" style="font-size:32px; color:#ef4444; margin-bottom:12px;" aria-hidden="true"></i>
+                    <h3 style="font-size:15px; font-weight:600;">Tajweed Rules Booklet</h3>
+                    <p style="font-size:12.5px; color:var(--text-muted); margin-top:4px; line-height:1.5;">Complete makharij charts and articulation rules for reference.</p>
+                    <button class="join-btn" style="margin-top:14px;" onclick="openQuranViewer()">Open Workbook</button>
+                  </div>
+                  <div style="border: 1px solid var(--border); border-radius:12px; padding:20px; background:var(--bg)">
+                    <i class="ti ti-headphones" style="font-size:32px; color:var(--gold); margin-bottom:12px;" aria-hidden="true"></i>
+                    <h3 style="font-size:15px; font-weight:600;">Juz Amma Recitations</h3>
+                    <p style="font-size:12.5px; color:var(--text-muted); margin-top:4px; line-height:1.5;">Audio recitations with slow repetitions for students.</p>
+                    <button class="join-btn" style="margin-top:14px; background:var(--gold);" onclick="alert('Streaming audio tracks...')">Play Audio</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STUDENT BILLING TAB -->
+          <div class="dashboard-panel-view" id="tab-student-billing">
+            <div class="panel" style="max-width:600px;">
+              <div class="panel-head"><span class="panel-title" data-i18n="side_billing">Payment History & Billing details</span></div>
+              <div class="panel-body">
+                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-light); padding-bottom:12px;">
+                  <div>
+                    <div style="font-weight:600; font-size:14px;">Current Plan: Pay-as-you-go</div>
+                    <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">No active monthly commitment</div>
+                  </div>
+                  <span style="background:var(--em-pale); color:var(--em-mid); font-weight:700; font-size:11px; padding:4px 10px; border-radius:100px;">Active</span>
+                </div>
+                
+                <div class="card-row">
+                  <i class="ti ti-brand-visa" style="font-size:24px; color:#1d4ed8;" aria-hidden="true"></i>
+                  <div>
+                    <div style="font-size:13.5px; font-weight:600;">Visa Ending in 4242</div>
+                    <div style="font-size:11.5px; color:var(--text-muted);">Expires 09/2029</div>
+                  </div>
+                  <span style="margin-left:auto; font-size:12px; color:var(--em-mid); cursor:pointer; font-weight:600;">Change Card</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- ==================== GENERAL TAB VIEWS ==================== -->
+        
+        <!-- MESSAGES INBOX TAB VIEW (SHARED STUDENT/TEACHER) -->
+        <div class="dashboard-panel-view" id="tab-general-messages">
+          <div class="chat-system-grid">
+            
+            <div class="chat-threads-sidebar">
+              <div class="chat-side-title" data-i18n="chat_threads_header">Discussion Mentors</div>
+              <div class="threads-scroller" id="chatThreadsContainer">
+                <!-- Dynamically Loaded threads -->
+              </div>
+            </div>
+
+            <div class="chat-message-window" id="activeChatWindowContainer">
+              <div class="chat-window-header">
+                <div style="display:flex; gap:12px; align-items:center;">
+                  <div class="chat-header-avatar" id="chatWindowHeaderAvatar" style="background:#064e3b; color:#fff;">AS</div>
+                  <div>
+                    <div class="chat-header-name" id="chatWindowHeaderName">Sheikh Ahmad Siddiqui</div>
+                    <div class="chat-header-status" id="chatWindowHeaderStatus">Active Tajweed Mentor</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chat-window-messages" id="chatWindowMessageScroller">
+                <!-- Loaded dynamically -->
+              </div>
+
+              <form class="chat-window-input-bar" id="chatWindowMessageInputField" onsubmit="event.preventDefault(); window.mahfouzApp.messages.sendMessageSubmit();">
+                <input type="text" class="chat-input" id="chatMessageInputFieldText" placeholder="Write message to scholar..." required autocomplete="off" />
+                <button type="submit" class="join-btn" style="padding:10px 18px;" data-i18n="chat_send_btn">Send</button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SETTINGS TAB VIEW -->
+        <div class="dashboard-panel-view" id="tab-general-settings">
+          <div class="panel" style="max-width:550px;">
+            <div class="panel-head"><span class="panel-title" data-i18n="settings_title">Profile Settings & Theme preference</span></div>
+            <div class="panel-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-light); padding-bottom:16px; margin-bottom:20px;">
+                <div>
+                  <div style="font-weight:600; font-size:14.5px;">Global Dark Mode</div>
+                  <div style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">Switch variables to high-contrast nocturnal luxury theme</div>
+                </div>
+                <button class="join-btn" id="darkModeToggleBtn" style="background:var(--gold);" onclick="toggleGlobalDarkMode()">
+                  <i class="ti ti-moon" style="vertical-align:-1px; margin-right:4px;" aria-hidden="true"></i> Enable Dark Mode
+                </button>
+              </div>
+
+              <form onsubmit="event.preventDefault(); alert('Profile information saved successfully!')">
+                <div style="margin-bottom:16px;">
+                  <label style="display:block; font-size:12.5px; font-weight:600; margin-bottom:6px; color:var(--text-mid);" data-i18n="settings_full_name">Full Name</label>
+                  <input type="text" id="settingsFullNameField" value="Yasmine Al-Rashid" style="width:100%; padding:10px; border-radius:8px; border:1.5px solid var(--border); outline:none; background:var(--bg); color:var(--text);" />
+                </div>
+                <div style="margin-bottom:20px;">
+                  <label style="display:block; font-size:12.5px; font-weight:600; margin-bottom:6px; color:var(--text-mid);">TimeZone</label>
+                  <select style="width:100%; padding:10px; border-radius:8px; border:1.5px solid var(--border); outline:none; background:var(--bg); color:var(--text); cursor:pointer;">
+                    <option>GMT+3 (Riyadh / Cairo Time)</option>
+                    <option>GMT-5 (EST New York Time)</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn-auth-submit" style="width:auto; padding:10px 24px;" data-i18n="settings_save_btn">Save Settings</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== FULLSCREEN LIVE CLASSROOM OVERLAY ==================== -->
+  <div class="classroom-overlay" id="liveClassroom">
+    
+    <div class="classroom-main">
+      <div class="classroom-header">
+        <div class="classroom-title">
+          <i class="ti ti-brand-livekit" style="color:var(--gold)" aria-hidden="true"></i>
+          <span id="classroomHeadline">Tajweed Class – Makharij Al-Huruf</span>
+        </div>
+        <div class="classroom-rec-badge">
+          <div style="width:8px; height:8px; background:#fff; border-radius:50%"></div> REC 00:44
+        </div>
+      </div>
+
+      <div class="classroom-feeds">
+        
+        <!-- MOCK WEBCAM STREAM 1: TEACHER -->
+        <div class="webcam-container active-speaker" id="classroomTeacherContainer">
+          <div class="webcam-sim-video">
+            <div class="webcam-sim-graphics"></div>
+          </div>
+          <div class="webcam-avatar" id="classroomTeacherAvatar">AS</div>
+          <div class="webcam-label">
+            <i class="ti ti-microphone" aria-hidden="true"></i> <span id="classroomTeacherLabel">Sheikh Ahmad Siddiqui (Scholar)</span>
+          </div>
+        </div>
+
+        <!-- MOCK WEBCAM STREAM 2: STUDENT -->
+        <div class="webcam-container" id="classroomStudentContainer">
+          <div class="webcam-sim-video" style="background: radial-gradient(circle, #854d0e 0%, #170f03 100%)">
+            <div class="webcam-sim-graphics" style="animation-duration:12s;"></div>
+          </div>
+          <div class="webcam-avatar" style="background:rgba(217,119,6,0.3); color:#fcd34d">YA</div>
+          <div class="webcam-label">
+            <i class="ti ti-microphone" id="classroomStudentMicIcon" aria-hidden="true"></i> Yasmine Al-Rashid (Student)
+          </div>
+        </div>
+
+        <!-- DIGITAL DRAWING WHITEBOARD CANVAS -->
+        <div class="whiteboard-container" id="classroomWhiteboard">
+          <div class="wb-head">
+            <div class="wb-tools">
+              <span style="font-size:12px; font-weight:700; color:var(--text-muted); margin-right:4px;">WHITEBOARD BOARD:</span>
+              <div class="wb-tool-color active" style="background:#064e3b" onclick="selectWhiteboardColor(this, '#064e3b')"></div>
+              <div class="wb-tool-color" style="background:#d97706" onclick="selectWhiteboardColor(this, '#d97706')"></div>
+              <div class="wb-tool-color" style="background:#ef4444" onclick="selectWhiteboardColor(this, '#ef4444')"></div>
+              <div class="wb-tool-color" style="background:#1c1917" onclick="selectWhiteboardColor(this, '#1c1917')"></div>
+              <button class="wb-btn-close" style="margin-left:12px;" onclick="clearWhiteboard()">Clear Canvas</button>
+            </div>
+            <button class="wb-btn-close" onclick="toggleWhiteboardPanel(false)">Minimize</button>
+          </div>
+          <div class="wb-canvas-frame">
+            <canvas class="wb-canvas" id="canvasBoard"></canvas>
+          </div>
+        </div>
+
+        <!-- QURAN VERSES SLIDES PANEL -->
+        <div class="quran-container" id="classroomQuranSheets">
+          <div class="wb-head">
+            <span style="font-weight:700;">Quran recitation Board</span>
+            <button class="wb-btn-close" onclick="toggleQuranSheetsPanel(false)">Minimize</button>
+          </div>
+          <div class="quran-text-sheet">
+            <div class="quran-ar-verse highlight">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div class="quran-ar-verse">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</div>
+            <div class="quran-ar-verse">الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div class="quran-ar-verse">مَالِكِ يَوْمِ الدِّينِ</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="classroom-controls">
+        <button class="ctrl-circle-btn" id="classBtnMic" onclick="toggleMic()" aria-label="Mute/Unmute Mic"><i class="ti ti-microphone" aria-hidden="true"></i></button>
+        <button class="ctrl-circle-btn" id="classBtnVideo" onclick="toggleCam()" aria-label="Toggle Camera"><i class="ti ti-video" aria-hidden="true"></i></button>
+        <button class="ctrl-circle-btn" id="classBtnScreen" onclick="toggleScreenShare()" aria-label="Screen Share"><i class="ti ti-device-laptop" aria-hidden="true"></i></button>
+        <button class="ctrl-circle-btn" id="classBtnWhiteboard" onclick="toggleWhiteboardPanel(true)" aria-label="Whiteboard"><i class="ti ti-edit" aria-hidden="true"></i></button>
+        <button class="ctrl-circle-btn" id="classBtnQuran" onclick="toggleQuranSheetsPanel(true)" aria-label="Quran"><i class="ti ti-book-open" aria-hidden="true"></i></button>
+        <button class="classroom-leave-btn" onclick="leaveLiveClassroom()">Leave Classroom</button>
+      </div>
+    </div>
+
+    <!-- CLASSROOM SIDEBAR CHAT -->
+    <div class="classroom-sidebar">
+      <div class="class-side-title"><i class="ti ti-message-dots" style="color:var(--gold)" aria-hidden="true"></i> In-call live chat</div>
+      <div class="class-side-chat" id="classroomChatContainer">
+        <div class="class-bubble">
+          <div class="class-sender-name">Sheikh Ahmad Siddiqui</div>
+          Assalamu alaykum, Yasmine. Please open the drawing board whiteboard so we can review the articulation points for the letters today.
+        </div>
+      </div>
+      <form class="class-side-input-bar" onsubmit="sendClassroomMessage(event)">
+        <input type="text" class="class-chat-input" id="classroomChatInputField" placeholder="Message call participants..." required autocomplete="off" />
+        <button type="submit" class="join-btn" style="padding: 8px 12px;"><i class="ti ti-send" aria-hidden="true"></i></button>
+      </form>
+    </div>
+
+  </div>
+
+
+  <!-- ==================== REWARD / SUCCESS CELEBRATION OVERLAY ==================== -->
+  <div class="success-celebration-overlay" id="celebrationOverlay">
+    <div class="modal-card" style="text-align:center; max-width:440px;">
+      <div class="modal-body" style="padding:40px 30px;">
+        <div class="success-icon" style="width:80px; height:80px; font-size:42px; margin-bottom:24px;">
+          <i class="ti ti-award" aria-hidden="true"></i>
+        </div>
+        <h2 style="font-family:'Playfair Display', serif; font-size:24px; color:var(--em); font-weight:700; margin-bottom:8px;" id="celebrationTitle">Lesson Completed!</h2>
+        <p style="font-size:14px; color:var(--text-muted); margin-bottom:24px; line-height:1.6;" id="celebrationDesc">Masha'Allah, Yasmine! You have successfully completed your Quran lesson. Your learning streaks and classes dashboard metrics have been updated live.</p>
+        <button class="btn-auth-submit" onclick="closeCelebrationOverlay()">Alhamdulillah</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== PORTAL JAVASCRIPT SYSTEM ==================== -->
+  <!-- Firebase Compat Client CDNs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Classic Corporate Namespace Architecture Scripts -->
+  <script type="module" src="src/config/firebase.js"></script>
+  <script type="module" src="src/config/i18n.js"></script>
+  <script type="module" src="src/services/auth.js"></script>
+  <script type="module" src="src/services/db.js"></script>
+  <script type="module" src="src/utils/helpers.js"></script>
+  <script type="module" src="src/components/Sidebar.js"></script>
+  <script type="module" src="src/components/Header.js"></script>
+  <script type="module" src="src/components/Calendar.js"></script>
+  <script type="module" src="src/components/Messages.js"></script>
+  <script type="module" src="src/components/Classroom.js"></script>
+  <script type="module" src="src/components/NotificationPanel.js"></script>
+  <script type="module" src="src/services/rbac.js"></script>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
