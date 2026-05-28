@@ -340,9 +340,14 @@ export async function incrementMetric(field, amount = 1) {
 
 // ── 4. SCHEDULED CLASSES & BOOKINGS ──────────────────────────────────────
 export async function bookNewClass(classData) {
+  const currentUser = (window.authService && typeof window.authService.getCurrentUser === 'function')
+    ? window.authService.getCurrentUser()
+    : null;
+  const studentUid = (currentUser && currentUser.role === 'student') ? currentUser.uid : 'yasmine';
+
   const payload = {
     ...classData,
-    studentId: 'yasmine',
+    studentId: studentUid,
     status: 'scheduled',
     createdAt: now(),
   };
@@ -362,8 +367,30 @@ export const bookClass = bookNewClass; // alias
 
 export function watchScheduledClasses(callback) {
   if (isLive()) {
-    return getDb().collection('classes').orderBy('createdAt', 'desc').onSnapshot(snap => {
-      callback(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+    const currentUser = (window.authService && typeof window.authService.getCurrentUser === 'function')
+      ? window.authService.getCurrentUser()
+      : null;
+
+    let query = getDb().collection('classes');
+    if (currentUser) {
+      if (currentUser.role === 'student') {
+        query = query.where('studentId', '==', currentUser.uid);
+      } else if (currentUser.role === 'teacher') {
+        query = query.where('teacherId', '==', currentUser.uid);
+      }
+    }
+
+    return query.onSnapshot(snap => {
+      const data = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      // Sort in memory by createdAt descending
+      data.sort((a, b) => {
+        const timeA = a.createdAt?.seconds || 0;
+        const timeB = b.createdAt?.seconds || 0;
+        return timeB - timeA;
+      });
+      callback(data);
+    }, error => {
+      console.warn("⚠️ Snapshot error in watchScheduledClasses:", error.message);
     });
   }
   const run = () => {
@@ -467,9 +494,27 @@ async function _recalcTeacherRating(teacherId) {
 // ── 6. DIRECT CHATS & MESSAGES ───────────────────────────────────────────
 export function watchChatThreads(callback) {
   if (isLive()) {
-    return getDb().collection('chats')
-      .orderBy('updatedAt', 'desc')
-      .onSnapshot(snap => callback(snap.docs.map(d => ({ id: d.id, ...d.data() }))));
+    const currentUser = (window.authService && typeof window.authService.getCurrentUser === 'function')
+      ? window.authService.getCurrentUser()
+      : null;
+
+    let query = getDb().collection('chats');
+    if (currentUser) {
+      query = query.where('participants', 'array-contains', currentUser.uid);
+    }
+
+    return query.onSnapshot(snap => {
+      const data = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      // Sort in memory by updatedAt descending
+      data.sort((a, b) => {
+        const timeA = a.updatedAt?.seconds || 0;
+        const timeB = b.updatedAt?.seconds || 0;
+        return timeB - timeA;
+      });
+      callback(data);
+    }, error => {
+      console.warn("⚠️ Snapshot error in watchChatThreads:", error.message);
+    });
   }
   const run = () => callback(ls('mahfouz_chat_threads', DEFAULT_CHATS));
   run();
@@ -635,6 +680,40 @@ export async function ensureUserProfileExists(uid, role, email, displayName) {
     } catch (e) {
       batch.set(db.collection('students').doc(uid).collection('metrics').doc('dashboard'), DEFAULT_METRICS);
     }
+
+    // Copy template classes
+    console.log(`📅 Copying default classes for new student ${uid}...`);
+    DEFAULT_CLASSES.forEach((c, idx) => {
+      const classId = `class_seeded_${uid}_${idx}`;
+      batch.set(db.collection('classes').doc(classId), {
+        ...c,
+        id: classId,
+        studentId: uid,
+        createdAt: new Date().toISOString()
+      });
+    });
+
+    // Copy template chats and messages
+    console.log(`💬 Copying default chats & messages for new student ${uid}...`);
+    DEFAULT_CHATS.forEach((chat) => {
+      const threadId = `chat_seeded_${uid}_${chat.id}`;
+      batch.set(db.collection('chats').doc(threadId), {
+        ...chat,
+        id: threadId,
+        participants: [uid, chat.id]
+      });
+
+      const messages = DEFAULT_MESSAGES[chat.id] || [];
+      messages.forEach((msg, mIdx) => {
+        const msgId = `msg_${mIdx}`;
+        batch.set(db.collection('chats').doc(threadId).collection('messages').doc(msgId), {
+          ...msg,
+          id: msgId,
+          senderId: msg.senderId === 'yasmine' ? uid : msg.senderId,
+          timestamp: new Date().toISOString()
+        });
+      });
+    });
   } else if (role === 'teacher') {
     // Copy teacher profile data
     let teacherPayload = {

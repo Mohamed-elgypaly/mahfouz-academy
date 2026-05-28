@@ -88,7 +88,12 @@ class AuthService {
         try {
           userCredential = await auth.signInWithEmailAndPassword(email, password || 'Mahfouz123!');
         } catch (signInErr) {
-          if (signInErr.code === 'auth/user-not-found' || signInErr.code === 'auth/invalid-credential' || signInErr.code === 'auth/wrong-password') {
+          if (
+            signInErr.code === 'auth/user-not-found' || 
+            signInErr.code === 'auth/invalid-credential' || 
+            signInErr.code === 'auth/wrong-password' ||
+            signInErr.code === 'auth/invalid-login-credentials'
+          ) {
             console.log(`🌱 Account not found or credentials mismatch. Automatically creating/updating live Firebase account for ${email}...`);
             try {
               userCredential = await auth.createUserWithEmailAndPassword(email, password || 'Mahfouz123!');

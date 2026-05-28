@@ -97,7 +97,10 @@ async function handleAuthSubmit(e) {
   const emailInput = document.getElementById('authEmail');
   const email = emailInput ? emailInput.value.trim() : `${role}@mahfouz.edu`;
   const passInput = document.getElementById('authPassword');
-  const password = passInput ? passInput.value : 'Mahfouz123!';
+  let password = passInput ? passInput.value : 'Mahfouz123!';
+  if (password.includes('•') || password.trim() === '') {
+    password = 'Mahfouz123!';
+  }
   const btn = document.getElementById('authSubmitBtn');
   
   const isAr = (window.mahfouzI18n ? window.mahfouzI18n.currentLanguage : 'en') === 'ar';
