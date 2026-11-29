@@ -275,7 +275,7 @@ export function watchSurahProgress(callback) {
       .collection('students').doc(studentUid)
       .collection('progress')
       .orderBy('id', 'desc')
-      .onSnapshot(snap => callback(snap.docs.map(d => d.data())));
+      .onSnapshot(snap => callback(snap.docs.map(d => d.data())), error => console.warn("Snapshot error:", error));
   }
   const run = () => callback(ls('mahfouz_surahs', DEFAULT_SURAHS));
   run();
@@ -312,7 +312,7 @@ export function watchStudentMetrics(callback) {
       .collection('metrics').doc('dashboard')
       .onSnapshot(snap => {
         if (snap.exists) callback(snap.data());
-      });
+      }, error => console.warn("Snapshot error metrics:", error));
   }
   const run = () => callback(ls('mahfouz_metrics', DEFAULT_METRICS));
   run();
@@ -526,7 +526,7 @@ export function watchChatMessages(chatId, callback) {
   if (isLive()) {
     return getDb().collection('chats').doc(chatId).collection('messages')
       .orderBy('timestamp', 'asc')
-      .onSnapshot(snap => callback(snap.docs.map(d => d.data())));
+      .onSnapshot(snap => callback(snap.docs.map(d => d.data())), error => console.warn("Snapshot error messages:", error));
   }
   const run = () => {
     const allMsgs = ls('mahfouz_chat_messages', DEFAULT_MESSAGES);
@@ -768,6 +768,11 @@ export async function seedFirebaseDb() {
 
   if (isLive()) {
     const db = getDb();
+    const currentUser = window.authService ? window.authService.getCurrentUser() : null;
+    if (!currentUser || currentUser.role !== 'admin') {
+      console.log('🌱 Skipping seeding because only admin can seed the database.');
+      return;
+    }
     
     // Seed teachers
     for (const t of DEFAULT_TEACHERS) {

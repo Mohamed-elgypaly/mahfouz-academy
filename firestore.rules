@@ -28,16 +28,20 @@ service cloud.firestore {
     }
 
     // Role checks (reads from /users/{uid}.role)
+    function hasRole(roleName) {
+      return isAuth() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && getUserData().role == roleName;
+    }
+
     function isAdmin() {
-      return isAuth() && getUserData().role == 'admin';
+      return hasRole('admin');
     }
 
     function isTeacher() {
-      return isAuth() && getUserData().role == 'teacher';
+      return hasRole('teacher');
     }
 
     function isStudent() {
-      return isAuth() && getUserData().role == 'student';
+      return hasRole('student');
     }
 
     // Is the user accessing their own document?
