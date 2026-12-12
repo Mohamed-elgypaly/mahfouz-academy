@@ -28,11 +28,11 @@ function validate(schema, target = 'body') {
 // ── Shared schemas ────────────────────────────────────────────
 
 const schemas = {
-  // Auth
+  // Auth (self-registration never permits self-assigning 'admin')
   emailSignIn: Joi.object({
     email:    Joi.string().email().required(),
     password: Joi.string().min(6).required(),
-    role:     Joi.string().valid('student', 'teacher', 'admin').default('student'),
+    role:     Joi.string().valid('student', 'teacher').default('student'),
   }),
 
   // User profile upsert

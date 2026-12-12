@@ -27,16 +27,21 @@ const PORT = process.env.PORT || 5000;
 
 // ── Security & Utility Middleware ─────────────────────────────
 app.use(helmet());
-app.use(express.json());
+app.use(express.json({ limit: '100kb' }));
 
 // CORS settings
-const allowedOrigins = (process.env.ALLOWED_ORIGINS || 'http://localhost:3000,http://localhost:5173').split(',');
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || 'http://localhost:3000,http://localhost:5173')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
 app.use(cors({
   origin: (origin, callback) => {
     if (!origin || allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
-      callback(new Error('Blocked by CORS policy'));
+      const corsError = new Error('Blocked by CORS policy');
+      corsError.status = 403;
+      callback(corsError);
     }
   },
   credentials: true,
@@ -61,7 +66,6 @@ app.get('/health', (req, res) => {
     status: 'healthy',
     uptime: process.uptime(),
     timestamp: new Date().toISOString(),
-    project: process.env.FIREBASE_PROJECT_ID || 'planning-with-ai-1ae46'
   });
 });
 
@@ -78,19 +82,26 @@ app.use('/api/analytics', analyticsRoutes);
 
 // ── Global Error Handling Middleware ──────────────────────────
 app.use((err, req, res, next) => {
-  console.error('Unhandled Server Exception:', err.stack);
-  res.status(err.status || 500).json({
-    error: err.message || 'Internal Server Error',
-  });
+  const statusCode = err.status || err.statusCode || 500;
+  if (statusCode >= 500) {
+    console.error('Unhandled Server Exception:', err.stack);
+  }
+  const message =
+    statusCode >= 500 && process.env.NODE_ENV === 'production'
+      ? 'Internal Server Error'
+      : err.message || 'Internal Server Error';
+  res.status(statusCode).json({ error: message });
 });
 
 // ── Starting Server ──────────────────────────────────────────
-app.listen(PORT, () => {
-  console.log(`\n🚀 ===================================================`);
-  console.log(`📡 Mahfouz Academy Backend REST API active on port ${PORT}`);
-  console.log(`🌐 Mode: ${process.env.NODE_ENV || 'development'}`);
-  console.log(`🔗 Health check: http://localhost:${PORT}/health`);
-  console.log(`=======================================================\n`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`\n🚀 ===================================================`);
+    console.log(`📡 Mahfouz Academy Backend REST API active on port ${PORT}`);
+    console.log(`🌐 Mode: ${process.env.NODE_ENV || 'development'}`);
+    console.log(`🔗 Health check: http://localhost:${PORT}/health`);
+    console.log(`=======================================================\n`);
+  });
+}
 
 module.exports = app;

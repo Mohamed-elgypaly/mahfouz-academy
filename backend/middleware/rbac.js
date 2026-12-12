@@ -43,8 +43,10 @@ const PERMISSIONS = {
  * Returns true if a role has a given permission.
  */
 function can(role, permission) {
-  const perms = PERMISSIONS[role] || [];
-  return perms.includes(permission);
+  if (typeof role !== 'string' || !Object.prototype.hasOwnProperty.call(PERMISSIONS, role)) {
+    return false;
+  }
+  return PERMISSIONS[role].includes(permission);
 }
 
 /**

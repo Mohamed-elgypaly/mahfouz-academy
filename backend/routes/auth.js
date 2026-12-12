@@ -10,34 +10,44 @@ const { auth, db } = require('../config/firebase');
 const { verifyToken } = require('../middleware/auth');
 const { validate, schemas } = require('../middleware/validate');
 
+const SELF_ASSIGNABLE_ROLES = ['student', 'teacher'];
+
 /**
  * POST /api/auth/register-role
- * Assigns a role (student/teacher/admin) via custom claims.
- * Must be signed in. Used immediately after user registers in SPA.
+ * Assigns an initial self-service role (student/teacher) via custom claims.
+ * Admin role self-assignment and post-onboarding role overwrites are strictly blocked.
  */
 router.post('/register-role', verifyToken, async (req, res) => {
   const { uid }  = req.user;
   const { role } = req.body;
 
-  if (!role || !['student', 'teacher', 'admin'].includes(role)) {
-    return res.status(400).json({ error: 'Invalid or missing role' });
+  if (role === 'admin') {
+    return res.status(403).json({ error: 'Forbidden — admin role cannot be self-assigned' });
+  }
+
+  if (!role || !SELF_ASSIGNABLE_ROLES.includes(role)) {
+    return res.status(400).json({ error: 'Invalid or missing role (allowed: student, teacher)' });
   }
 
   try {
+    const userRef = db.collection('users').doc(uid);
+    const userDoc = await userRef.get();
+
+    if (userDoc.exists && userDoc.data()?.role && req.user.role !== 'admin') {
+      return res.status(409).json({ error: 'Role is already assigned and cannot be self-modified' });
+    }
+
     // 1. Set the role custom claim on the user account in Firebase Auth
     await auth.setCustomUserClaims(uid, { role });
     console.log(`🔑 Custom claims set: role="${role}" for user ${uid}`);
 
     // 2. Build profile matching that role in Firestore
-    const userRef = db.collection('users').doc(uid);
-    const userDoc = await userRef.get();
-
     if (!userDoc.exists) {
       await userRef.set({
         uid,
         email: req.user.email,
         role,
-        displayName: req.body.displayName || req.user.email.split('@')[0],
+        displayName: req.body.displayName || (req.user.email ? req.user.email.split('@')[0] : 'User'),
         photoURL: req.body.photoURL || '',
         createdAt: new Date().toISOString(),
         status: 'active',
