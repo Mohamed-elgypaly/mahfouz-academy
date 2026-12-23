@@ -43,12 +43,16 @@ router.post('/register-role', verifyToken, async (req, res) => {
 
     // 2. Build profile matching that role in Firestore
     if (!userDoc.exists) {
+      const rawDisplayName = typeof req.body.displayName === 'string' ? req.body.displayName.trim().slice(0, 80) : '';
+      const rawPhotoURL = typeof req.body.photoURL === 'string' ? req.body.photoURL.trim() : '';
+      const safePhotoURL = /^https?:\/\//i.test(rawPhotoURL) ? rawPhotoURL : '';
+
       await userRef.set({
         uid,
         email: req.user.email,
         role,
-        displayName: req.body.displayName || (req.user.email ? req.user.email.split('@')[0] : 'User'),
-        photoURL: req.body.photoURL || '',
+        displayName: rawDisplayName || (req.user.email ? req.user.email.split('@')[0] : 'User'),
+        photoURL: safePhotoURL,
         createdAt: new Date().toISOString(),
         status: 'active',
       });

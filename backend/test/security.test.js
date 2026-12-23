@@ -67,3 +67,25 @@ test('Validation blocks self-assigning admin role and strips unknown fields', ()
   assert.equal(studentReq.body.isAdmin, undefined);
   assert.equal(studentReq.body.role, 'student');
 });
+
+test('User profile validation blocks javascript:/data: photoURL schemes and allows https:', () => {
+  for (const dangerousUrl of ['javascript:alert(1)', 'data:text/html,<script>alert(1)</script>']) {
+    const req = { body: { displayName: 'Student', photoURL: dangerousUrl } };
+    const res = mockRes();
+    let nextCalled = false;
+    validate(schemas.userProfile)(req, res, () => {
+      nextCalled = true;
+    });
+    assert.equal(nextCalled, false);
+    assert.equal(res.statusCode, 422);
+  }
+
+  const validReq = { body: { displayName: 'Student', photoURL: 'https://example.com/avatar.png' } };
+  const validRes = mockRes();
+  let validNext = false;
+  validate(schemas.userProfile)(validReq, validRes, () => {
+    validNext = true;
+  });
+  assert.equal(validNext, true);
+  assert.equal(validReq.body.photoURL, 'https://example.com/avatar.png');
+});

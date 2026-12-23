@@ -38,7 +38,7 @@ const schemas = {
   // User profile upsert
   userProfile: Joi.object({
     displayName: Joi.string().max(80).optional(),
-    photoURL:    Joi.string().uri().allow('', null).optional(),
+    photoURL:    Joi.string().uri({ scheme: ['http', 'https'] }).allow('', null).optional(),
     timezone:    Joi.string().max(50).optional(),
     language:    Joi.string().valid('en', 'ar').optional(),
   }),
